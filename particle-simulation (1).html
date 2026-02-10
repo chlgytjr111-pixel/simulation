@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>온도에 따른 입자운동 시뮬레이션</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .canvas-container {
+            position: relative;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8f9fa;
+            margin-bottom: 25px;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 400px;
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #764ba2;
+            transform: scale(1.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .value-display {
+            min-width: 100px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: #667eea;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        .phase-indicator {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .phase-solid {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .phase-liquid {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .phase-gas {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌡️ 온도에 따른 입자운동 시뮬레이션</h1>
+        <p class="subtitle">온도를 조절하여 입자의 운동 에너지 변화를 관찰하세요</p>
+
+        <div class="phase-indicator" id="phaseIndicator">고체 상태 ❄️</div>
+
+        <div class="info-panel">
+            <div class="info-card">
+                <div class="info-label">평균 속도</div>
+                <div class="info-value" id="avgSpeed">0</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">운동 에너지</div>
+                <div class="info-value" id="kineticEnergy">0</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">입자 수</div>
+                <div class="info-value" id="particleCount">50</div>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="simulationCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="temperatureSlider">온도 (°C)</label>
+                <div class="slider-container">
+                    <input type="range" id="temperatureSlider" min="-100" max="500" value="0" step="10">
+                    <div class="value-display" id="tempValue">0°C</div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="particleSlider">입자 수</label>
+                <div class="slider-container">
+                    <input type="range" id="particleSlider" min="10" max="150" value="50" step="5">
+                    <div class="value-display" id="particleValue">50개</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-primary" onclick="resetSimulation()">🔄 초기화</button>
+            <button class="btn-secondary" onclick="togglePause()">⏸️ 일시정지</button>
+            <button class="btn-secondary" onclick="setPreset('solid')">❄️ 고체</button>
+            <button class="btn-secondary" onclick="setPreset('liquid')">💧 액체</button>
+            <button class="btn-secondary" onclick="setPreset('gas')">💨 기체</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('simulationCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 캔버스 크기 설정
+        canvas.width = canvas.offsetWidth;
+        canvas.height = 400;
+
+        let particles = [];
+        let temperature = 0;
+        let isPaused = false;
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = 5;
+                this.vx = 0;
+                this.vy = 0;
+                this.mass = 1;
+                this.color = this.getColorBySpeed();
+            }
+
+            update(temp) {
+                if (isPaused) return;
+
+                // 온도에 따른 속도 조정
+                const speedFactor = Math.sqrt(Math.abs(temp + 273) / 273) * 2;
+                
+                // 랜덤한 열운동 추가
+                this.vx += (Math.random() - 0.5) * speedFactor * 0.1;
+                this.vy += (Math.random() - 0.5) * speedFactor * 0.1;
+
+                // 최대 속도 제한
+                const maxSpeed = speedFactor * 3;
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > maxSpeed) {
+                    this.vx = (this.vx / speed) * maxSpeed;
+                    this.vy = (this.vy / speed) * maxSpeed;
+                }
+
+                // 위치 업데이트
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // 벽 충돌 처리
+                if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) {
+                    this.vx *= -0.9;
+                    this.x = Math.max(this.radius, Math.min(canvas.width - this.radius, this.x));
+                }
+                if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) {
+                    this.vy *= -0.9;
+                    this.y = Math.max(this.radius, Math.min(canvas.height - this.radius, this.y));
+                }
+
+                // 마찰력 (온도가 낮을수록 강함)
+                const friction = temp < 0 ? 0.99 : 0.995;
+                this.vx *= friction;
+                this.vy *= friction;
+
+                this.color = this.getColorBySpeed();
+            }
+
+            getColorBySpeed() {
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed < 1) return '#3b82f6'; // 파란색 (느림)
+                if (speed < 3) return '#eab308'; // 노란색 (보통)
+                return '#ef4444'; // 빨간색 (빠름)
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // 속도 벡터 표시 (선택적)
+                if (temperature > 100) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x + this.vx * 3, this.y + this.vy * 3);
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+
+            checkCollision(other) {
+                const dx = other.x - this.x;
+                const dy = other.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < this.radius + other.radius) {
+                    // 충돌 반응
+                    const angle = Math.atan2(dy, dx);
+                    const sin = Math.sin(angle);
+                    const cos = Math.cos(angle);
+
+                    // 속도 교환
+                    const vx1 = this.vx * cos + this.vy * sin;
+                    const vy1 = this.vy * cos - this.vx * sin;
+                    const vx2 = other.vx * cos + other.vy * sin;
+                    const vy2 = other.vy * cos - other.vx * sin;
+
+                    this.vx = vx2 * cos - vy1 * sin;
+                    this.vy = vy1 * cos + vx2 * sin;
+                    other.vx = vx1 * cos - vy2 * sin;
+                    other.vy = vy2 * cos + vx1 * sin;
+
+                    // 겹침 해결
+                    const overlap = this.radius + other.radius - distance;
+                    this.x -= overlap * cos / 2;
+                    this.y -= overlap * sin / 2;
+                    other.x += overlap * cos / 2;
+                    other.y += overlap * sin / 2;
+                }
+            }
+        }
+
+        function createParticles(count) {
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                const x = Math.random() * (canvas.width - 20) + 10;
+                const y = Math.random() * (canvas.height - 20) + 10;
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function updateStats() {
+            let totalSpeed = 0;
+            particles.forEach(p => {
+                totalSpeed += Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            });
+            const avgSpeed = (totalSpeed / particles.length).toFixed(1);
+            const kineticEnergy = (totalSpeed * totalSpeed / particles.length / 2).toFixed(0);
+
+            document.getElementById('avgSpeed').textContent = avgSpeed;
+            document.getElementById('kineticEnergy').textContent = kineticEnergy;
+            document.getElementById('particleCount').textContent = particles.length;
+
+            // 상태 표시 업데이트
+            const phaseIndicator = document.getElementById('phaseIndicator');
+            if (temperature < 0) {
+                phaseIndicator.textContent = '고체 상태 ❄️';
+                phaseIndicator.className = 'phase-indicator phase-solid';
+            } else if (temperature < 100) {
+                phaseIndicator.textContent = '액체 상태 💧';
+                phaseIndicator.className = 'phase-indicator phase-liquid';
+            } else {
+                phaseIndicator.textContent = '기체 상태 💨';
+                phaseIndicator.className = 'phase-indicator phase-gas';
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(248, 249, 250, 0.3)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 입자 업데이트 및 그리기
+            particles.forEach(particle => {
+                particle.update(temperature);
+            });
+
+            // 충돌 감지
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    particles[i].checkCollision(particles[j]);
+                }
+            }
+
+            particles.forEach(particle => {
+                particle.draw();
+            });
+
+            updateStats();
+            requestAnimationFrame(animate);
+        }
+
+        // 이벤트 리스너
+        document.getElementById('temperatureSlider').addEventListener('input', (e) => {
+            temperature = parseInt(e.target.value);
+            document.getElementById('tempValue').textContent = temperature + '°C';
+        });
+
+        document.getElementById('particleSlider').addEventListener('input', (e) => {
+            const count = parseInt(e.target.value);
+            document.getElementById('particleValue').textContent = count + '개';
+            createParticles(count);
+        });
+
+        function resetSimulation() {
+            temperature = 0;
+            document.getElementById('temperatureSlider').value = 0;
+            document.getElementById('tempValue').textContent = '0°C';
+            createParticles(50);
+            isPaused = false;
+            document.querySelector('.btn-secondary:nth-child(2)').textContent = '⏸️ 일시정지';
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            const btn = document.querySelector('.btn-secondary:nth-child(2)');
+            btn.textContent = isPaused ? '▶️ 재생' : '⏸️ 일시정지';
+        }
+
+        function setPreset(type) {
+            if (type === 'solid') {
+                temperature = -50;
+                document.getElementById('temperatureSlider').value = -50;
+            } else if (type === 'liquid') {
+                temperature = 25;
+                document.getElementById('temperatureSlider').value = 25;
+            } else if (type === 'gas') {
+                temperature = 300;
+                document.getElementById('temperatureSlider').value = 300;
+            }
+            document.getElementById('tempValue').textContent = temperature + '°C';
+        }
+
+        // 초기화
+        createParticles(50);
+        animate();
+
+        // 반응형 캔버스 크기 조정
+        window.addEventListener('resize', () => {
+            canvas.width = canvas.offsetWidth;
+        });
+    </script>
+</body>
+</html>
