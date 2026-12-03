@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172128">
-<meta name="description" content="Kaggle의 실제 외계 행성 데이터로 중학교 태양계의 두 범주와 AI 군집을 비교하는 과학 탐구 실험실">
+<meta name="description" content="실제 외계 행성 관측값으로 크기 분류와 AI 군집을 비교하는 중학교·고등 일반·심화 영재 탐구 활동지">
 <title>외계 행성 분류 실험실</title>
 <style>
 
@@ -30,6 +30,12 @@ button:disabled{cursor:default;opacity:.52}
 nav{display:flex;align-items:center;gap:25px;font-size:14px}
 nav a{display:inline-flex;align-items:center;min-height:44px;color:#e7eee7;text-decoration:none}
 nav a:hover,.hero-source:hover{text-decoration:underline}
+.level-bar{background:#e5ece2;border-bottom:1px solid #cedbd0}
+.level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(100%,490px);padding:7px 0}
+.level-tabs button{min-height:42px;padding:5px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#39574d;font-size:15px;font-weight:750}
+.level-tabs button:hover{background:#f7fbf5}
+.level-tabs button[aria-selected="true"]{background:#fffefa;border-color:#bacdc1;color:#174237;box-shadow:0 2px 3px #203e3311}
+#lesson-panel:focus-visible{outline-offset:-3px}
 .hero{background:#172128;color:#fffced;padding:52px 0 48px;border-bottom:5px solid #d9eea9;overflow:hidden}
 .hero-layout{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:58px}
 .kicker,.section-number{font-size:13px;font-weight:780;margin:0 0 10px;letter-spacing:.04em}
@@ -134,6 +140,11 @@ input[type=checkbox],input[type=radio]{accent-color:#38674c;width:16px;height:16
 .challenge-result{background:#edf3e8;border:1px solid #dae6d4;border-radius:9px;padding:10px 11px;margin-top:11px;font-size:13px}
 .challenge-result p+p{margin-top:3px}
 .table-scroll{overflow:auto}
+#preparation{display:block;width:100%;margin-top:4px}
+#advanced-evaluation{margin-top:17px}
+#advanced-evaluation .button{margin-top:11px}
+#advanced-results{margin-top:8px}
+#model-metrics{margin-top:6px}
 table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
 caption{text-align:left;color:var(--muted);font-size:12px;padding:0 0 6px}
 th,td{border-bottom:1px solid #e2e5da;text-align:right;padding:7px 7px;vertical-align:middle;white-space:nowrap}
@@ -168,12 +179,22 @@ footer a{display:inline-block;margin-right:12px}
   </div>
 </header>
 <main id="top">
+  <div class="level-bar">
+    <div class="wrap">
+      <div class="level-tabs" role="tablist" aria-label="탐구 수준">
+        <button type="button" role="tab" id="level-middle" data-level="middle" aria-selected="true" aria-controls="lesson-panel">중학교</button>
+        <button type="button" role="tab" id="level-high" data-level="high" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">고등 일반</button>
+        <button type="button" role="tab" id="level-advanced" data-level="advanced" aria-selected="false" aria-controls="lesson-panel" tabindex="-1">심화 영재</button>
+      </div>
+    </div>
+  </div>
+  <div id="lesson-panel" role="tabpanel" aria-labelledby="level-middle" tabindex="0">
   <section class="hero">
     <div class="wrap hero-layout">
       <div class="hero-copy">
-        <p class="kicker">중학교 과학 <span>·</span> 태양계</p>
+        <p class="kicker" data-lesson="kicker">중학교 과학 · 태양계</p>
         <h1>외계 행성을<br><em>어떻게 나눌까?</em></h1>
-        <p class="hero-intro">지구형과 목성형. 태양계에서 배운 두 묶음으로 외계 행성의 다양성도 설명할 수 있을까?</p>
+        <p class="hero-intro" data-lesson="intro">지구형과 목성형. 태양계에서 배운 두 묶음으로 외계 행성의 다양성도 설명할 수 있을까?</p>
         <div class="hero-actions">
           <a class="button primary" href="#start">탐구 시작 <span aria-hidden="true">↓</span></a>
           <a class="hero-source" href="#sources">데이터 출처</a>
@@ -189,14 +210,14 @@ footer a{display:inline-block;margin-right:12px}
     <section class="opening" id="start" aria-labelledby="start-title">
       <div>
         <p class="section-number">01 <span>·</span> 문제 정의</p>
-        <h2 id="start-title">태양계에서 출발하기</h2>
-        <p>태양계 행성은 물질 구성, 크기, 밀도 등의 특징을 바탕으로 두 묶음으로 배웁니다.</p>
-        <dl class="solar"><div><dt>지구형 행성</dt><dd>수성 · 금성 · 지구 · 화성</dd></div><div><dt>목성형 행성</dt><dd>목성 · 토성 · 천왕성 · 해왕성</dd></div></dl>
+        <h2 id="start-title" data-lesson="startTitle">태양계에서 출발하기</h2>
+        <p data-lesson="startBody">태양계 행성은 물질 구성, 크기, 밀도 등의 특징을 바탕으로 두 묶음으로 배웁니다.</p>
+        <dl class="solar" data-levels="middle"><div><dt>지구형 행성</dt><dd>수성 · 금성 · 지구 · 화성</dd></div><div><dt>목성형 행성</dt><dd>목성 · 토성 · 천왕성 · 해왕성</dd></div></dl>
       </div>
       <div class="prediction">
         <label for="prediction">내 예상</label>
-        <p>외계 행성의 차이를 잘 드러내려면 어떤 관측값을 함께 봐야 할까요?</p>
-        <textarea id="prediction" data-note="prediction" rows="2" placeholder="어떤 기준을 쓰면 어떤 묶음이 생길지 예상해 보세요."></textarea>
+        <p id="prediction-prompt" data-lesson="predictionPrompt">크기가 비슷한 두 행성의 질량도 비슷할까요?</p>
+        <textarea id="prediction" data-note="prediction" data-lesson-placeholder="predictionHint" aria-describedby="prediction-prompt" rows="2" placeholder="어떤 기준을 쓰면 어떤 묶음이 생길지 예상해 보세요."></textarea>
       </div>
     </section>
 
@@ -204,8 +225,8 @@ footer a{display:inline-block;margin-right:12px}
       <div class="section-heading">
         <div>
           <p class="section-number">02–03 <span>·</span> 데이터 탐색과 모델 만들기</p>
-          <h2 id="explore-title">같은 행성, 다른 분류 기준</h2>
-          <p>점 하나가 행성 하나예요. 점을 선택하거나 이름을 검색해 관측값을 확인하세요.</p>
+          <h2 id="explore-title" data-lesson="exploreTitle">같은 행성, 다른 분류 기준</h2>
+          <p data-lesson="explorePrompt">점 하나가 행성 하나예요. 점을 선택하거나 이름을 검색해 관측값을 확인하세요.</p>
         </div>
         <button type="button" class="button outline compact" id="download-data">관측값 CSV <span aria-hidden="true">↓</span></button>
       </div>
@@ -213,7 +234,7 @@ footer a{display:inline-block;margin-right:12px}
         <div class="card chart-card">
           <div class="chart-heading">
             <div><h3>외계 행성 산점도</h3><p id="chart-count"></p></div>
-            <label class="axis-label">세로축 <select id="plot-axis"><option value="2">질량</option><option value="3">공전 주기</option></select></label>
+            <label class="axis-label" data-levels="high advanced" hidden>세로축 <select id="plot-axis"><option value="2">질량</option><option value="3">공전 주기</option></select></label>
           </div>
           <div class="segments chart-modes" role="group" aria-label="산점도 분류 방식">
             <button type="button" data-mode="data" aria-pressed="true">관측값</button>
@@ -238,7 +259,7 @@ footer a{display:inline-block;margin-right:12px}
         <aside class="controls">
           <section class="card control-card" aria-labelledby="rule-title">
             <div class="model-heading"><span class="model-letter rule-letter">A</span><h3 id="rule-title">내가 정한 두 범주</h3></div>
-            <p>크기에 따라 두 묶음으로 나누고, 경계를 바꿔 보세요.</p>
+            <p data-lesson="rulePrompt">크기에 따라 두 묶음으로 나누고, 경계를 바꿔 보세요.</p>
             <div class="range-header"><label for="radius-cut">반지름 경계</label><output id="radius-value" for="radius-cut"></output></div>
             <input id="radius-cut" type="range" min="1" max="12" step="0.1" value="3">
             <div class="range-labels"><span>지구의 1배</span><span>12배</span></div>
@@ -248,8 +269,8 @@ footer a{display:inline-block;margin-right:12px}
 
           <section class="card control-card" aria-labelledby="cluster-title">
             <div class="model-heading"><span class="model-letter ai-letter">B</span><h3 id="cluster-title">AI가 찾은 묶음</h3></div>
-            <p>어떤 값을 보고 몇 묶음으로 나눌지 정하면 AI가 비슷한 행성끼리 묶어요.</p>
-            <fieldset>
+            <p data-lesson="clusterPrompt">AI가 반지름과 질량이 비슷한 행성을 두 묶음으로 나눠요.</p>
+            <fieldset data-levels="high advanced" hidden>
               <legend>입력 변수 <small>2개 이상</small></legend>
               <div class="features">
                 <label><input type="checkbox" name="feature" value="1" checked> 반지름</label>
@@ -257,18 +278,26 @@ footer a{display:inline-block;margin-right:12px}
                 <label><input type="checkbox" name="feature" value="3"> 공전 주기</label>
               </div>
             </fieldset>
-            <fieldset>
+            <fieldset data-levels="high advanced" hidden>
               <legend>묶음 수</legend>
               <div class="segments cluster-options">
-                <label><input type="radio" name="cluster-count" value="2"><span>2</span></label>
-                <label><input type="radio" name="cluster-count" value="3" checked><span>3</span></label>
+                <label><input type="radio" name="cluster-count" value="2" checked><span>2</span></label>
+                <label><input type="radio" name="cluster-count" value="3"><span>3</span></label>
                 <label><input type="radio" name="cluster-count" value="4"><span>4</span></label>
                 <label><input type="radio" name="cluster-count" value="5"><span>5</span></label>
               </div>
             </fieldset>
+            <div data-levels="advanced" hidden>
+              <label for="preparation">거리 계산 전처리</label>
+              <select id="preparation">
+                <option value="standard">로그 후 표준화</option>
+                <option value="log">로그만 적용</option>
+                <option value="raw">원자료</option>
+              </select>
+            </div>
             <button type="button" class="button train" id="train">AI 군집 만들기 <span aria-hidden="true">→</span></button>
             <p id="train-status" class="caption message" role="status">모델을 실행하면 산점도의 색과 비교표가 바뀝니다.</p>
-            <details class="detail inline"><summary>K-평균은 어떻게 나누나요?</summary><p>행성들을 가까운 중심에 배정하고, 각 묶음의 평균으로 중심을 옮기는 과정을 반복합니다. 각 변수의 값을 로그로 바꾼 뒤 퍼진 정도를 맞춰, 단위 차이가 거리에 미치는 영향을 줄였습니다.</p></details>
+            <details class="detail inline"><summary data-lesson="methodTitle">AI는 어떻게 나누나요?</summary><p data-lesson="methodBody">두 관측값이 비슷한 행성들이 같은 묶음에 들어가도록 묶음의 중심을 찾아요.</p></details>
           </section>
         </aside>
       </div>
@@ -278,8 +307,8 @@ footer a{display:inline-block;margin-right:12px}
       <div class="section-heading slim">
         <div>
           <p class="section-number">04 <span>·</span> 모델 평가</p>
-          <h2 id="compare-title">어떤 차이가 더 잘 드러날까?</h2>
-          <p>두 모델에서 같은 행성들이 어떻게 나뉘었는지 근거를 찾아보세요.</p>
+          <h2 id="compare-title" data-lesson="compareTitle">어떤 차이가 더 잘 드러날까?</h2>
+          <p data-lesson="comparePrompt">두 모델에서 같은 행성들이 어떻게 나뉘었는지 근거를 찾아보세요.</p>
         </div>
       </div>
       <div class="comparison-grid">
@@ -287,10 +316,11 @@ footer a{display:inline-block;margin-right:12px}
           <h3 id="groups-title">두 모델의 분류 비교</h3>
           <p id="model-summary" aria-live="polite">AI 군집을 만들면 묶음마다 관측값의 중앙값과 두 범주에 속한 행성 수가 표시됩니다.</p>
           <div id="group-results"></div>
+          <p id="model-metrics" class="caption" data-levels="advanced" hidden></p>
         </section>
         <section class="card work-card challenge" aria-labelledby="challenge-title">
           <h3 id="challenge-title">새 행성에 적용하기</h3>
-          <p>아래 행성은 모델을 만들 때 따로 빼 두었습니다. 관측값을 보고 어느 쪽에 들어갈지 먼저 예상하세요.</p>
+          <p data-lesson="challengePrompt">아래 행성은 모델을 만들 때 따로 빼 두었습니다. 관측값을 보고 어느 쪽에 들어갈지 먼저 예상하세요.</p>
           <label class="visually-hidden" for="challenge-planet">새 행성 고르기</label>
           <select id="challenge-planet"></select>
           <div id="challenge-values"></div>
@@ -299,7 +329,18 @@ footer a{display:inline-block;margin-right:12px}
         </section>
       </div>
 
-      <details class="detail card fold" id="history">
+      <section class="card work-card" id="advanced-evaluation" data-levels="advanced" aria-labelledby="advanced-title" hidden>
+        <h3 id="advanced-title">군집 수를 바꿔 비교하기</h3>
+        <p>선택한 변수와 전처리를 고정하고 군집 수만 2개부터 5개까지 바꿔 비교하세요.</p>
+        <button class="button outline" type="button" id="compare-counts">군집 수 비교표 만들기</button>
+        <p class="caption" id="advanced-status" role="status"></p>
+        <div id="advanced-results"></div>
+        <details class="detail inline">
+          <summary>두 지표를 읽는 방법</summary>
+          <p>실루엣은 같은 군집의 행성끼리 얼마나 가깝고 다른 군집과는 얼마나 떨어져 있는지를 −1에서 1 사이 값으로 나타냅니다. 군집 내 제곱거리 합은 각 행성이 자기 군집의 중심에서 떨어진 거리를 제곱해 더한 값입니다. 거리의 단위와 크기는 전처리에 따라 달라지므로 같은 전처리 조건 안에서 제곱거리 합을 비교하세요. <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html" target="_blank" rel="noopener">실루엣 분석 참고</a></p>
+        </details>
+      </section>
+      <details class="detail card fold" id="history" data-levels="high advanced" hidden>
         <summary>내 모델 실험 기록 <span id="history-count"></span></summary>
         <p>관측값과 반지름 경계, 묶음 수, 입력 변수를 함께 기록합니다. 이전 설정을 다시 불러 비교해 보세요.</p>
         <div id="experiment-results"></div>
@@ -320,17 +361,17 @@ footer a{display:inline-block;margin-right:12px}
       <div class="section-heading slim">
         <div>
           <p class="section-number">05 <span>·</span> 성찰</p>
-          <h2 id="notes-title">나의 분류 기준 설명하기</h2>
-          <p>무엇을 알아보려는지에 따라 적합한 분류가 달라질 수 있어요.</p>
+          <h2 id="notes-title" data-lesson="notesTitle">나의 분류 기준 설명하기</h2>
+          <p data-lesson="notesLead">무엇을 알아보려는지에 따라 분류 기준이 달라질 수 있어요.</p>
         </div>
       </div>
       <div class="card worksheet">
-        <label for="evidence">어떤 기준이 더 적합했나요?</label>
-        <p>비교하고 싶은 특징을 정하고, 행성 이름과 관측값을 근거로 설명해 보세요.</p>
-        <textarea id="evidence" data-note="evidence" rows="3" placeholder="내가 선택한 기준은 …이다. 예를 들어 … 행성은 …"></textarea>
-        <label for="limits">이 모델로 알기 어려운 점은 무엇인가요?</label>
-        <p>공전 주기를 추가하거나 묶음 수를 바꿔 본 결과와, 알고 싶은 관측값을 써 보세요.</p>
-        <textarea id="limits" data-note="limits" rows="3" placeholder="조건을 …로 바꿨더니 … . 더 확인하고 싶은 정보는 …"></textarea>
+        <label for="evidence" data-lesson="evidenceLabel">어떤 기준이 더 적합했나요?</label>
+        <p id="evidence-prompt" data-lesson="evidencePrompt">비교하고 싶은 특징을 정하고, 행성 이름과 관측값을 근거로 설명해 보세요.</p>
+        <textarea id="evidence" data-note="evidence" data-lesson-placeholder="evidenceHint" aria-describedby="evidence-prompt" rows="3" placeholder="내가 선택한 기준은 …이다. 예를 들어 … 행성은 …"></textarea>
+        <label for="limits" data-lesson="limitsLabel">이 모델로 알기 어려운 점은 무엇인가요?</label>
+        <p id="limits-prompt" data-lesson="limitsPrompt">결과를 보고 더 알아보고 싶은 점을 써 보세요.</p>
+        <textarea id="limits" data-note="limits" data-lesson-placeholder="limitsHint" aria-describedby="limits-prompt" rows="3" placeholder="조건을 …로 바꿨더니 … . 더 확인하고 싶은 정보는 …"></textarea>
         <div class="record-actions">
           <button type="button" class="button primary" id="copy-notes">기록 복사</button>
           <button type="button" class="button outline" id="download-notes">TXT 저장 <span aria-hidden="true">↓</span></button>
@@ -347,6 +388,7 @@ footer a{display:inline-block;margin-right:12px}
         <p><a href="https://www.kaggle.com/datasets/sathyanarayanrao89/nasa-exoplanetary-system" target="_blank" rel="noopener">Kaggle 원본 데이터 · CC0 ↗</a> <a href="https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html" target="_blank" rel="noopener">NASA Exoplanet Archive 열 설명 ↗</a> <a href="https://science.nasa.gov/photojournal/exotic-exoplanet-artists-concept/" target="_blank" rel="noopener">GJ 436 b 상상도 · NASA/JPL-Caltech ↗</a></p>
       </details>
     </footer>
+  </div>
   </div>
 </main>
 <noscript><p class="wrap">그래프와 모델을 실행하려면 브라우저에서 자바스크립트를 사용하도록 설정하세요.</p></noscript>
@@ -367,6 +409,116 @@ const ruleColors = ['#197b75','#b65024'];
 const clusterColors = ['#187b72','#7756ae','#b65223','#2b61a1','#ac4169'];
 const symbols = ['●','■','▲','◆','✚'];
 const storeKey = 'youngseo-exoplanet-lab-v1';
+const preparationNames = {standard:'로그 후 표준화', log:'로그만 적용', raw:'원자료'};
+const lessons = {
+  "middle": {
+    "label": "중학교",
+    "defaults": {
+      "keys": [
+        1,
+        2
+      ],
+      "k": 2,
+      "preparation": "standard"
+    },
+    "kicker": "중학교 과학 · 태양계",
+    "intro": "태양계에서 배운 지구형과 목성형을 떠올려요. 외계 행성도 크기로 두 묶음으로 나눌 수 있을까요?",
+    "startTitle": "태양계에서 출발하기",
+    "startBody": "태양계 행성은 물질 구성, 크기, 밀도 등의 특징으로 두 묶음으로 배웁니다. 외계 행성은 먼저 크기를 기준으로 비교해 봐요.",
+    "predictionPrompt": "크기가 비슷한 두 행성의 질량도 비슷할까요?",
+    "predictionHint": "두 행성의 크기가 비슷하면 질량은 … 할 것 같아요.",
+    "exploreTitle": "외계 행성의 크기와 질량 살펴보기",
+    "explorePrompt": "점 하나가 행성 하나예요. GJ 436 b와 Kepler-462 c를 찾아 반지름과 질량을 비교하세요.",
+    "rulePrompt": "반지름 경계를 옮겨 보세요. 경계 양쪽의 행성 수가 어떻게 달라지나요?",
+    "clusterPrompt": "AI가 반지름과 질량이 비슷한 행성들을 두 묶음으로 나눠요.",
+    "methodTitle": "AI는 어떻게 나누나요?",
+    "methodBody": "AI는 반지름과 질량이 가까운 행성들이 모이도록 묶음의 중심을 찾아요. 새 행성은 가장 가까운 중심의 묶음에 넣어요.",
+    "compareTitle": "크기로 나눈 결과와 AI가 나눈 결과 비교하기",
+    "comparePrompt": "크기가 비슷한 두 행성이 각각 어느 묶음에 들어갔는지 산점도에서 확인하세요.",
+    "challengePrompt": "크기와 질량을 보고 두 방법이 이 새 행성을 어떻게 나눌지 먼저 예상해 보세요.",
+    "notesTitle": "관측값으로 내 생각 설명하기",
+    "notesLead": "행성 이름과 관측값을 하나씩 넣어 처음 예상과 결과를 비교해요.",
+    "evidenceLabel": "크기가 비슷한 행성들의 질량은 어땠나요?",
+    "evidencePrompt": "비교한 두 행성의 이름과 반지름, 질량을 적고 처음 예상과 비교해 보세요.",
+    "evidenceHint": "…와 …의 반지름은 …와 …이고, 두 행성의 질량은 …",
+    "limitsLabel": "크기만으로 나누면 어떤 차이를 놓칠까요?",
+    "limitsPrompt": "크기 규칙과 AI 묶음을 비교하고, 행성에 대해 더 알아보고 싶은 점을 써 보세요.",
+    "limitsHint": "두 행성의 …는 비슷하지만 …가 달랐어요. 더 알아보고 싶은 것은 …"
+  },
+  "high": {
+    "label": "고등 일반",
+    "defaults": {
+      "keys": [
+        1,
+        2
+      ],
+      "k": 3,
+      "preparation": "standard"
+    },
+    "kicker": "고등 일반 · 입력 변수 비교",
+    "intro": "반지름, 질량, 공전 주기 중 어떤 변수를 고르느냐에 따라 같은 행성의 기준이 달라집니다. 입력 변수를 바꿔 분류 결과를 비교해 봅시다.",
+    "startTitle": "공전 주기를 추가하면 어떻게 달라질까?",
+    "startBody": "처음에는 반지름과 질량으로 분류하세요. 두 번째 실험에서는 군집 수를 고정하고 공전 주기만 추가한 뒤 같은 행성들을 다시 비교합니다.",
+    "predictionPrompt": "공전 주기를 추가하면 어떤 특성을 가진 행성이 새로 함께 묶일까요?",
+    "predictionHint": "공전 주기가 …인 행성들이 이전보다 같은 군집에 묶일 것 같아요. 그 이유는 …",
+    "exploreTitle": "입력 변수 하나를 바꿔 모델 비교하기",
+    "explorePrompt": "군집 수를 3으로 고정하고 ‘반지름·질량’과 ‘반지름·질량·공전 주기’를 비교하세요. 세로축에서 공전 주기도 살펴볼 수 있어요.",
+    "rulePrompt": "반지름으로 나눈 두 범주를 비교 기준으로 두고, 입력 변수를 바꿀 때는 반지름 경계를 고정하세요.",
+    "clusterPrompt": "입력 변수와 군집 수를 선택해 K-평균을 실행하세요. 실험 기록에서 이전 조건을 다시 불러올 수 있어요.",
+    "methodTitle": "K-평균과 표준화는 어떻게 작동하나요?",
+    "methodBody": "K-평균은 가까운 중심에 행성을 배정하고 군집 평균으로 중심을 갱신해요. 반지름·질량·공전 주기를 로그로 바꾼 다음 변수별 평균을 빼고 표준편차로 나눠 거리 계산에 사용합니다.",
+    "compareTitle": "변수 선택이 군집에 미친 영향 설명하기",
+    "comparePrompt": "군집별 행성 수와 중앙값을 비교하고, 두 행성을 골라 두 조건에서 함께 묶이는지 확인하세요.",
+    "challengePrompt": "모델을 만들 때 빼 둔 행성입니다. 두 가지 입력 변수 설정에서 결과를 각각 확인하고 어떤 변수가 영향을 줬을지 설명하세요.",
+    "notesTitle": "변수 선택의 근거 기록하기",
+    "notesLead": "두 모델 설정과 바뀐 결과를 적고, 변화가 탐구 질문에 어떤 의미가 있는지 설명하세요.",
+    "evidenceLabel": "공전 주기를 넣었을 때 어떤 변화가 있었나요?",
+    "evidencePrompt": "군집 수와 두 모델의 입력 변수, 행성 이름, 군집별 중앙값 또는 함께 묶인 행성을 근거로 쓰세요.",
+    "evidenceHint": "군집 수를 …로 고정했을 때, 반지름·질량 모델에서 함께 묶인 …와 …가 공전 주기를 추가하자 …",
+    "limitsLabel": "어떤 탐구에 어떤 입력 변수가 적합한가요?",
+    "limitsPrompt": "행성 자체의 특징을 비교할 때와 공전 특징까지 비교할 때 각각 어떤 설정이 적합한지 설명하세요.",
+    "limitsHint": "…을 비교하려면 … 변수가 적합해요. 새 행성 …에 적용했을 때 …"
+  },
+  "advanced": {
+    "label": "심화 영재",
+    "defaults": {
+      "keys": [
+        1,
+        2,
+        3
+      ],
+      "k": 3,
+      "preparation": "standard"
+    },
+    "kicker": "심화 영재 · 모델의 가정과 평가",
+    "intro": "같은 관측값을 사용해도 거리 계산과 군집 수에 따라 다른 구조가 드러납니다. 전처리와 군집 수를 통제해 분류의 안정성을 검토해 봅시다.",
+    "startTitle": "거리와 군집 수의 가정 검토하기",
+    "startBody": "입력 변수는 고정한 채 전처리를 바꾸고, 이어서 한 전처리 안에서 군집 수를 2~5로 바꿔 보세요. 산점도의 축은 관측값을 읽기 위한 로그 눈금입니다.",
+    "predictionPrompt": "공전 주기처럼 값의 범위가 넓은 변수는 원자료로 거리를 계산할 때 어떤 영향을 줄까요?",
+    "predictionHint": "…의 범위가 넓으므로 원자료 거리에서 …의 영향이 커질 것 같아요.",
+    "exploreTitle": "전처리와 군집 수를 통제해 실험하기",
+    "explorePrompt": "같은 변수와 군집 수로 ‘원자료’, ‘로그만 적용’, ‘로그 후 표준화’를 각각 실행하세요. 이후 한 전처리에서 군집 수만 비교하세요.",
+    "rulePrompt": "반지름 경계 규칙을 기준 모델로 두고, 관측값의 거리로 만든 군집과 어떤 점이 다른지 살펴보세요.",
+    "clusterPrompt": "거리 계산에 사용할 전처리를 선택하세요. 변수 선택과 군집 수를 고정하면 전처리의 영향을 비교하기 쉬워요.",
+    "methodTitle": "세 전처리에서 거리는 어떻게 달라지나요?",
+    "methodBody": "원자료는 표에 나온 수치를 그대로 사용해요. 로그는 값의 배율 차이를 다루고, 로그 후 표준화는 각 변수의 평균을 0, 표준편차를 1로 맞춥니다. K-평균은 변환된 값 공간에서 중심과의 제곱거리 합을 줄이는 방향으로 동작합니다.",
+    "compareTitle": "실루엣과 새 행성의 중심 거리 해석하기",
+    "comparePrompt": "같은 변수와 전처리에서 군집 수별 실루엣과 군집 내 제곱거리 합을 읽어 보세요. 지표와 행성별 결과를 함께 보고 설정을 선택하세요.",
+    "challengePrompt": "학습에 쓰지 않은 행성에서 가장 가까운 두 군집의 중심 거리 차이를 확인하세요. 두 거리가 비슷하다면 전처리를 바꿔 배정이 달라지는지도 확인해 보세요.",
+    "notesTitle": "군집 설정 선택과 해석의 한계 기록하기",
+    "notesLead": "선택한 설정을 지표, 행성 사례, 표본의 한계를 함께 들어 설명하세요.",
+    "evidenceLabel": "어떤 군집 수와 전처리를 선택했나요?",
+    "evidencePrompt": "같은 조건에서 비교한 실루엣 두 값과 군집 내 제곱거리 합을 근거로 쓰고, 다른 전처리에서 바뀐 점을 설명하세요.",
+    "evidenceHint": "… 변수를 고정한 조건에서 k=…의 실루엣은 …이고, k=…에서는 …였어요. 전처리를 …로 바꾸니 …",
+    "limitsLabel": "새 행성의 배정과 관측 표본에는 어떤 한계가 있나요?",
+    "limitsPrompt": "새 행성의 두 중심 거리와 함께 자료가 모두 있는 행성만 뽑은 표본이 해석에 미치는 영향을 써 보세요.",
+    "limitsHint": "…의 두 중심 거리가 …와 …여서 설정에 따라 … . 이 표본은 …에 영향을 받으므로 …"
+  }
+};
+const levelTabs = $$('[role="tab"][data-level]');
+const levelStates = new Map();
+const defaultTrainMessage = '모델을 실행하면 산점도의 색과 비교표가 바뀝니다.';
+const defaultRecordMessage = '이 브라우저에 자동 저장됩니다.';
 const format = new Intl.NumberFormat('ko-KR', {maximumSignificantDigits:4});
 const fmt = value => format.format(value);
 const escapeText = value => String(value).replace(/[&<>"']/g, char =>
@@ -378,50 +530,95 @@ const median = values => {
 };
 const distance = (a,b) => a.reduce((sum,value,index) => sum+(value-b[index])**2,0);
 const groupName = index => '군집 ' + (index+1);
-const readStored = () => {
-  try { return JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; }
-  catch { return {}; }
-};
-const restored = readStored();
-const state = {
-  cut:Number.isFinite(restored.cut) && restored.cut >= 1 && restored.cut <= 12 ? restored.cut : 3,
-  axis:restored.axis === 3 ? 3 : 2,
-  mode:['data','rule','ai'].includes(restored.mode) ? restored.mode : 'data',
-  selected:training.find(p=>p[0]===restored.selected) || training.find(p=>p[0]==='GJ 436 b') || training[0],
-  active:restored.active || null,
-  settings:restored.settings || {keys:[1,2], k:3},
-  logs:Array.isArray(restored.logs) ? restored.logs.slice(0,20) : [],
-  notes:restored.notes || {},
-  challenge:challenge.find(p=>p[0]===restored.challenge) || challenge[1] || challenge[0],
-  revealed:false
-};
-let model = null;
-let plotted = [];
+function readStored(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch { return null; }
+}
 
-function persist() {
-  try {
-    localStorage.setItem(storeKey, JSON.stringify({...state, selected:state.selected[0], challenge:state.challenge[0]}));
-  } catch {
-    $('#record-status').textContent = '이 브라우저에서 자동 저장을 사용할 수 없어요. TXT로 저장할 수 있습니다.';
-  }
+function preparationOf(settings) {
+  return settings.preparation ?? 'standard';
 }
 
 function validSettings(settings) {
   return Array.isArray(settings?.keys) && settings.keys.length >= 2 &&
     new Set(settings.keys).size === settings.keys.length && settings.keys.every(key=>[1,2,3].includes(key)) &&
-    Number.isInteger(settings.k) && settings.k >= 2 && settings.k <= 5;
+    Number.isInteger(settings.k) && settings.k >= 2 && settings.k <= 5 &&
+    Object.hasOwn(preparationNames,preparationOf(settings));
+}
+
+function lessonState(id) {
+  const saved = readStored(storeKey+':'+id);
+  const legacy = !saved && id!=='advanced' ? readStored(storeKey) || {} : {};
+  // Match the old full model to the high school activity and keep its written answers in the middle school activity.
+  const restored = saved || (id==='middle' ? {
+    cut:legacy.cut, selected:legacy.selected, challenge:legacy.challenge, notes:legacy.notes
+  } : legacy);
+  const logs = Array.isArray(restored.logs) ? restored.logs.filter(entry=>
+    validSettings(entry) && Number.isFinite(entry.cut) && Array.isArray(entry.counts) &&
+    entry.counts.every(Number.isSafeInteger)).slice(0,20) : [];
+  const sweep = restored.sweep;
+  return {
+    cut:Number.isFinite(restored.cut) && restored.cut >= 1 && restored.cut <= 12 ? restored.cut : 3,
+    axis:id!=='middle' && restored.axis === 3 ? 3 : 2,
+    mode:['data','rule','ai'].includes(restored.mode) ? restored.mode : 'data',
+    selected:training.find(p=>p[0]===restored.selected) || training.find(p=>p[0]==='GJ 436 b') || training[0],
+    active:validSettings(restored.active) ? restored.active : null,
+    settings:validSettings(restored.settings) ? restored.settings : {...lessons[id].defaults},
+    logs,
+    notes:restored.notes && typeof restored.notes==='object' ? restored.notes : {},
+    challenge:challenge.find(p=>p[0]===restored.challenge) || challenge[1] || challenge[0],
+    revealed:restored.revealed===true,
+    sweep:sweep && Array.isArray(sweep.rows) && validSettings(sweep) &&
+      sweep.rows.every(row=>Number.isInteger(row.k) && Number.isFinite(row.silhouette) && Number.isFinite(row.loss)) ? sweep : null
+  };
+}
+
+let level;
+let state;
+let model = null;
+let plotted = [];
+
+function persist() {
+  try {
+    localStorage.setItem(storeKey+':'+level, JSON.stringify({...state, selected:state.selected[0], challenge:state.challenge[0]}));
+  } catch {
+    $('#record-status').textContent = '이 브라우저에서 자동 저장을 사용할 수 없어요. TXT로 저장할 수 있습니다.';
+  }
+}
+
+function meanSilhouette(vectors, membership, k) {
+  const counts = Array(k).fill(0);
+  for (const group of membership) counts[group]++;
+  let total = 0;
+  for (let i=0;i<vectors.length;i++) {
+    const own = membership[i];
+    if (counts[own]===1) continue;
+    const sumDistances = Array(k).fill(0);
+    for (let j=0;j<vectors.length;j++) {
+      if (j!==i) sumDistances[membership[j]] += Math.sqrt(distance(vectors[i],vectors[j]));
+    }
+    const within = sumDistances[own]/(counts[own]-1);
+    const nearest = Math.min(...sumDistances.map((sum,group)=>group===own ? Infinity : sum/counts[group]));
+    const scale = Math.max(within,nearest);
+    if (scale>0) total += (nearest-within)/scale;
+  }
+  return total/vectors.length;
 }
 
 function fit(settings) {
   const {keys,k} = settings;
-  const logs = training.map(planet => keys.map(key => Math.log10(planet[key])));
-  const scales = keys.map((key,column) => {
-    const mean = logs.reduce((sum,row)=>sum+row[column],0)/logs.length;
-    const spread = Math.sqrt(logs.reduce((sum,row)=>sum+(row[column]-mean)**2,0)/logs.length);
+  const preparation = preparationOf(settings);
+  const featureValue = preparation==='raw' ? value=>value : Math.log10;
+  const valuesFor = planet => keys.map(key=>featureValue(planet[key]));
+  const dataVectors = training.map(valuesFor);
+  const scales = preparation==='standard' ? keys.map((key,column) => {
+    const mean = dataVectors.reduce((sum,row)=>sum+row[column],0)/dataVectors.length;
+    const spread = Math.sqrt(dataVectors.reduce((sum,row)=>sum+(row[column]-mean)**2,0)/dataVectors.length);
     return {mean, spread:spread || 1};
-  });
-  const vectorFor = planet => keys.map((key,index) => (Math.log10(planet[key])-scales[index].mean)/scales[index].spread);
-  const vectors = training.map(vectorFor);
+  }) : null;
+  const scaleVector = values => scales ? values.map((value,i)=>(value-scales[i].mean)/scales[i].spread) : values;
+  const vectorFor = planet => scaleVector(valuesFor(planet));
+  const vectors = dataVectors.map(scaleVector);
   function nearest(vector, centers) {
     let chosen = 0;
     let shortest = distance(vector,centers[0]);
@@ -474,7 +671,17 @@ function fit(settings) {
   }).sort((a,b)=>a.medians[0]-b.medians[0] || a.medians[1]-b.medians[1]);
   const centers = groups.map(group=>group.center);
   const assignments = new Map(groups.flatMap((group,index)=>group.members.map(p=>[p[0],index])));
-  return {groups, assignments, classify:planet=>nearest(vectorFor(planet),centers)};
+  let silhouette;
+  return {
+    groups, assignments, loss:best.loss,
+    classify:planet=>nearest(vectorFor(planet),centers),
+    silhouette:()=>silhouette ??= meanSilhouette(vectors,best.final,k),
+    closestCenters(planet) {
+      const vector = vectorFor(planet);
+      return centers.map((center,group)=>({group,distance:Math.sqrt(distance(vector,center))}))
+        .sort((a,b)=>a.distance-b.distance).slice(0,2);
+    }
+  };
 }
 
 const canvas = $('#plot');
@@ -613,20 +820,33 @@ function renderRule() {
 }
 
 function renderGroups() {
-  if (!model) return;
+  $('#model-metrics').textContent = '';
+  if (!model) {
+    $('#model-summary').textContent = level==='middle' ?
+      'AI 군집을 만들면 각 묶음에 속한 행성 수를 볼 수 있어요.' :
+      'AI 군집을 만들면 묶음마다 관측값의 중앙값과 두 범주에 속한 행성 수가 표시됩니다.';
+    $('#group-results').replaceChildren();
+    return;
+  }
   $('#model-summary').textContent = '입력: '+state.active.keys.map(key=>features[key]).join(' · ')+' / 반지름 경계: 지구의 '+state.cut.toFixed(1)+'배';
+  if (level==='advanced') {
+    $('#model-metrics').textContent = preparationNames[preparationOf(state.active)]+' · 실루엣 '+model.silhouette().toFixed(3)+
+      ' · 군집 내 제곱거리 합 '+fmt(model.loss);
+  }
+  const shownColumns = level==='middle' ? [1,2] : [1,2,3];
   const rows = model.groups.map((group,i) => {
     const small=group.members.filter(p=>ruleOf(p)===0).length;
     const example = group.members[Math.floor(group.members.length / 2)];
     return '<tr><th scope="row">'+key(clusterColors[i],groupName(i),symbols[i])+'</th><td>'+small+'</td><td>'+
-      (group.members.length-small)+'</td>'+group.medians.map(value=>'<td>'+fmt(value)+'</td>').join('')+
+      (group.members.length-small)+'</td>'+shownColumns.map(column=>'<td>'+fmt(group.medians[column-1])+'</td>').join('')+
       '<td>'+escapeText(example[0])+'</td></tr>';
   });
+  const columnHeadings = shownColumns.map(column=>'<th scope="col">'+features[column]+'<br>('+units[column]+')</th>').join('');
   $('#group-results').innerHTML = '<div class="table-scroll" tabindex="0" role="region" aria-label="군집과 두 범주 비교표"><table>'+
     '<caption>군집별 행성 수와 관측값의 중앙값</caption>'+
     '<thead><tr><th scope="col">AI 군집</th><th scope="col">지구형<br>크기 쪽</th><th scope="col">목성형<br>크기 쪽</th>'+
-    '<th scope="col">반지름<br>(지구의 배)</th><th scope="col">질량<br>(지구의 배)</th><th scope="col">주기<br>(일)</th><th scope="col">행성 예</th></tr></thead>'+
-    '<tbody>'+rows.join('')+'</tbody></table></div><p class="caption" style="margin-top:8px">두 크기 범주에 걸치는 군집이 있나요? 어떤 관측값 때문에 함께 묶였는지 살펴보세요.</p>';
+    columnHeadings+'<th scope="col">행성 예</th></tr></thead>'+
+    '<tbody>'+rows.join('')+'</tbody></table></div>';
 }
 
 function renderChallenge() {
@@ -637,16 +857,22 @@ function renderChallenge() {
   if (!state.revealed) return;
   target.innerHTML='<p><strong>두 범주 규칙</strong> · '+ruleNames[ruleOf(planet)]+'</p><p><strong>AI 군집</strong> · '+
     (model ? groupName(model.classify(planet))+' (가장 가까운 중심)' : 'AI 군집을 만들면 결과가 표시됩니다.')+'</p>';
+  if (level==='advanced' && model) {
+    const distances=model.closestCenters(planet).map(item=>groupName(item.group)+' '+fmt(item.distance));
+    target.insertAdjacentHTML('beforeend','<p class="caption">가까운 두 중심까지의 거리 · '+distances.join(' / ')+'</p>');
+  }
 }
 
 function getSettings() {
   return {keys:$$('input[name=feature]:checked').map(input=>Number(input.value)),
-    k:Number($('input[name=cluster-count]:checked').value)};
+    k:Number($('input[name=cluster-count]:checked')?.value),
+    preparation:$('#preparation').value};
 }
 
 function showSettings(settings) {
   for (const input of $$('input[name=feature]')) input.checked=settings.keys.includes(Number(input.value));
   for (const input of $$('input[name=cluster-count]')) input.checked=Number(input.value)===settings.k;
+  $('#preparation').value=preparationOf(settings);
 }
 
 function renderLog() {
@@ -655,11 +881,56 @@ function renderLog() {
     $('#experiment-results').innerHTML='<p class="caption">AI 군집을 실행하면 여기에 기록됩니다.</p>';
     return;
   }
-  const rows = state.logs.map((entry,i) => '<tr><td>'+escapeText(entry.keys.map(key=>features[key]).join(' · '))+'</td><td>'+entry.k+'</td><td>'+
-    entry.cut.toFixed(1)+'배</td><td>'+entry.counts.join(' · ')+'</td><td><button class="button outline" data-log="'+i+'" type="button">불러오기</button></td></tr>');
+  const advanced = level==='advanced';
+  const rows = state.logs.map((entry,i) => {
+    const inputs = entry.keys.map(key=>features[key]).join(' · ');
+    const evaluation = advanced ? '<td>'+preparationNames[preparationOf(entry)]+'</td><td>'+
+      (Number.isFinite(entry.silhouette) ? entry.silhouette.toFixed(3) : '—')+'</td>' : '';
+    return '<tr><td>'+escapeText(inputs)+'</td><td>'+entry.k+'</td><td>'+entry.cut.toFixed(1)+'배</td><td>'+
+      entry.counts.join(' · ')+'</td>'+evaluation+'<td><button class="button outline" data-log="'+i+'" type="button">불러오기</button></td></tr>';
+  });
   $('#experiment-results').innerHTML = '<div class="table-scroll" tabindex="0" role="region" aria-label="이전 실험 설정"><table><thead><tr>'+
-    '<th scope="col">입력 변수</th><th scope="col">묶음 수</th><th scope="col">반지름 경계</th><th scope="col">군집별 행성 수</th><th scope="col">설정</th>'+
+    '<th scope="col">입력 변수</th><th scope="col">묶음 수</th><th scope="col">반지름 경계</th><th scope="col">군집별 행성 수</th>'+
+    (advanced ? '<th scope="col">전처리</th><th scope="col">실루엣</th>' : '')+
+    '<th scope="col">설정</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+
+function renderSweep() {
+  const sweep = state.sweep;
+  const area = $('#advanced-results');
+  if (!sweep) {
+    area.replaceChildren();
+    return;
+  }
+  const rows = sweep.rows.map(row=>'<tr><th scope="row">'+row.k+'</th><td>'+
+    row.silhouette.toFixed(3)+'</td><td>'+fmt(row.loss)+'</td></tr>');
+  const inputs = sweep.keys.map(key=>features[key]).join(' · ');
+  area.innerHTML='<div class="table-scroll" tabindex="0" role="region" aria-label="군집 수 비교표"><table>'+
+    '<caption>'+escapeText(inputs)+' / '+preparationNames[preparationOf(sweep)]+'</caption><thead><tr>'+
+    '<th scope="col">군집 수</th><th scope="col">평균 실루엣</th><th scope="col">군집 내 제곱거리 합</th>'+
     '</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+
+function compareCounts() {
+  const settings = getSettings();
+  const status = $('#advanced-status');
+  if (!validSettings(settings)) {
+    status.textContent='입력 변수는 2개 이상 선택해 주세요.';
+    return;
+  }
+  try {
+    const rows=[2,3,4,5].map(k=>{
+      const trial=fit({...settings,k});
+      return {k,silhouette:trial.silhouette(),loss:trial.loss};
+    });
+    state.sweep={...settings,rows};
+  } catch {
+    status.textContent='비교표를 만들지 못했어요. 조건을 바꿔 다시 실행해 보세요.';
+    return;
+  }
+  renderSweep();
+  status.textContent='군집 수별 비교 결과를 기록했어요.';
+  persist();
 }
 
 function refresh() {
@@ -688,7 +959,9 @@ function run(settings, record) {
   if (settings.keys.includes(3) && !settings.keys.includes(2)) state.axis = 3;
   if (settings.keys.includes(2) && !settings.keys.includes(3)) state.axis = 2;
   if (record) {
-    state.logs.unshift({...settings,cut:state.cut,counts:model.groups.map(group=>group.members.length)});
+    const entry={...settings,cut:state.cut,counts:model.groups.map(group=>group.members.length)};
+    if (level==='advanced') entry.silhouette=model.silhouette();
+    state.logs.unshift(entry);
     state.logs=state.logs.slice(0,20);
   }
   $('#train-status').textContent='행성 '+training.length+'개를 '+settings.k+'개 군집으로 나눴어요.';
@@ -734,17 +1007,28 @@ function resolveSearch() {
 }
 
 function recordText() {
+  const lesson=lessons[level];
+  const advanced=level==='advanced';
   const modelDescription=state.active && model ?
     'AI 군집: '+state.active.keys.map(key=>features[key]).join(' · ')+', '+state.active.k+'개 묶음' :
     'AI 군집: 실행 전';
   const experimentLines=state.logs.map(entry=>'- '+entry.keys.map(key=>features[key]).join(' · ')+
-    ', '+entry.k+'개 군집 / 반지름 경계 '+entry.cut.toFixed(1)+'배 / 군집별 '+entry.counts.join(', ')+'개');
+    ', '+entry.k+'개 군집 / 반지름 경계 '+entry.cut.toFixed(1)+'배 / 군집별 '+entry.counts.join(', ')+'개'+
+    (advanced ? ' / '+preparationNames[preparationOf(entry)]+
+      (Number.isFinite(entry.silhouette) ? ' / 실루엣 '+entry.silhouette.toFixed(3) : '') : ''));
   const challengeLine=state.revealed ? state.challenge[0]+' / '+ruleNames[ruleOf(state.challenge)]+
     (model ? ' / '+groupName(model.classify(state.challenge)) : '') : '';
-  return ['외계 행성 분류 실험실','반지름 경계: 지구의 '+state.cut.toFixed(1)+'배',modelDescription,
+  const sweep=advanced ? state.sweep : null;
+  const comparisonLines=sweep ? [
+    '군집 수 비교 · '+sweep.keys.map(key=>features[key]).join(' · ')+' / '+preparationNames[preparationOf(sweep)],
+    ...sweep.rows.map(row=>'- '+row.k+'개 / 실루엣 '+row.silhouette.toFixed(3)+' / 군집 내 제곱거리 합 '+fmt(row.loss)),
+    ''
+  ] : [];
+  return ['외계 행성 분류 실험실 · '+lesson.label,'반지름 경계: 지구의 '+state.cut.toFixed(1)+'배',modelDescription,
+    ...(advanced && model ? [$('#model-metrics').textContent] : []),
     ...(challengeLine ? ['새 행성 결과: '+challengeLine] : []),'','내 예상',state.notes.prediction||'','',
-    '어떤 기준이 더 적합했나요?',state.notes.evidence||'','','이 모델로 알기 어려운 점은 무엇인가요?',
-    state.notes.limits||'','',...(experimentLines.length ? ['모델 실험 기록',...experimentLines,''] : []),
+    lesson.evidenceLabel,state.notes.evidence||'','',lesson.limitsLabel,state.notes.limits||'','',
+    ...(experimentLines.length ? ['모델 실험 기록',...experimentLines,''] : []),...comparisonLines,
     '데이터: NASA Exo-Planetary System (Kaggle)'].join('\n');
 }
 
@@ -759,34 +1043,81 @@ function download(filename, body, type) {
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-$('#chart-count').textContent='훈련 '+training.length+'개 · 적용용 '+challenge.length+'개 별도';
 $('#planet-names').replaceChildren(...training.map(planet=>new Option(planet[0],planet[0])));
 $('#challenge-planet').replaceChildren(...challenge.map(planet=>new Option(planet[0],planet[0])));
-$('#challenge-planet').value=state.challenge[0];
 $('#data-method').textContent='Kaggle의 NASA Exo-Planetary System v1에서 공개·확정된 기본 자료를 골랐습니다. '+
   '반지름·질량·공전 주기가 모두 있는 행성을 추렸으며 상한이나 하한만 있는 값은 제외했습니다. 이 조건을 만족한 '+data.eligibleCount+'개 중 반지름 구간별로 훈련용 '+
   training.length+'개를 뽑고 적용용 '+challenge.length+'개를 분리했습니다. 이 표본의 묶음별 비율은 전체 외계 행성의 비율로 해석하기 어려워요.';
 
+function activateLevel(id,updateAddress=false) {
+  if (level===id) return;
+  level=id;
+  if (!levelStates.has(id)) levelStates.set(id,lessonState(id));
+  state=levelStates.get(id);
+  const lesson=lessons[id];
+  for (const tab of levelTabs) {
+    const selected=tab.dataset.level===id;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected ? 0 : -1;
+  }
+  $('#lesson-panel').setAttribute('aria-labelledby','level-'+id);
+  for (const element of $$('[data-levels]')) {
+    element.hidden = !element.dataset.levels.split(' ').includes(id);
+  }
+  for (const element of $$('[data-lesson]')) element.textContent=lesson[element.dataset.lesson];
+  for (const element of $$('[data-lesson-placeholder]')) element.placeholder=lesson[element.dataset.lessonPlaceholder];
+  for (const input of $$('[data-note]')) input.value=state.notes[input.dataset.note] || '';
+
+  $('#chart-count').textContent = id==='middle' ? '관측 행성 '+training.length+'개 · 적용 활동 '+challenge.length+'개 별도' :
+    '훈련 '+training.length+'개 · 적용용 '+challenge.length+'개 별도';
+  $('#planet-search').value='';
+  $('#search-feedback').hidden=true;
+  $('#challenge-planet').value=state.challenge[0];
+  $('#record-status').textContent=defaultRecordMessage;
+  $('#advanced-status').textContent='';
+  showSettings(state.settings);
+  model=null;
+  if (state.active) {
+    try { model=fit(state.active); }
+    catch { state.active=null; }
+  }
+  if (state.mode==='ai' && !model) state.mode='data';
+  const sameSettings=model && state.settings.k===state.active.k &&
+    state.settings.keys.join(',')===state.active.keys.join(',') && preparationOf(state.settings)===preparationOf(state.active);
+  $('#train-status').textContent = model ? (sameSettings ?
+    '행성 '+training.length+'개를 '+state.active.k+'개 군집으로 나눴어요.' :
+    '선택한 조건을 적용하려면 AI 군집을 만들어 주세요.') : defaultTrainMessage;
+  refresh();
+  renderLog();
+  renderSweep();
+  if (updateAddress) {
+    const address=new URL(location.href);
+    address.searchParams.set('level',id);
+    history.replaceState(history.state,'',address);
+  }
+}
+
+const requestedLevel=new URLSearchParams(location.search).get('level');
+activateLevel(Object.hasOwn(lessons,requestedLevel) ? requestedLevel : 'middle');
+
+for (const [index,tab] of levelTabs.entries()) {
+  tab.addEventListener('click',()=>activateLevel(tab.dataset.level,true));
+  tab.addEventListener('keydown',event=>{
+    const last=levelTabs.length-1;
+    const targets={ArrowLeft:index===0 ? last : index-1,ArrowRight:index===last ? 0 : index+1,Home:0,End:last};
+    if (!Object.hasOwn(targets,event.key)) return;
+    event.preventDefault();
+    const next=levelTabs[targets[event.key]];
+    activateLevel(next.dataset.level,true);
+    next.focus();
+  });
+}
 for (const input of $$('[data-note]')) {
-  input.value=state.notes[input.dataset.note]||'';
   input.addEventListener('input',()=>{
     state.notes[input.dataset.note]=input.value;
     persist();
   });
 }
-if (!validSettings(state.settings)) state.settings={keys:[1,2],k:3};
-showSettings(state.settings);
-if (validSettings(state.active)) {
-  model=fit(state.active);
-  const matches = validSettings(state.settings) && state.settings.k===state.active.k &&
-    state.settings.keys.join(',')===state.active.keys.join(',');
-  $('#train-status').textContent=matches ? '행성 '+training.length+'개를 '+state.active.k+'개 군집으로 나눴어요.' :
-    '선택한 조건을 적용하려면 AI 군집을 만들어 주세요.';
-} else if (state.mode==='ai') {
-  state.mode='data';
-}
-refresh();
-renderLog();
 
 for (const button of $$('[data-mode]')) button.addEventListener('click',()=>{
   state.mode=button.dataset.mode;
@@ -804,7 +1135,7 @@ $('#radius-cut').addEventListener('input',event=>{
   refresh();
   persist();
 });
-for (const input of $$('input[name=feature], input[name=cluster-count]')) {
+for (const input of $$('input[name=feature], input[name=cluster-count], #preparation')) {
   input.addEventListener('change',()=>{
     state.settings=getSettings();
     $('#train-status').textContent='선택한 조건을 적용하려면 AI 군집을 만들어 주세요.';
@@ -812,13 +1143,14 @@ for (const input of $$('input[name=feature], input[name=cluster-count]')) {
   });
 }
 $('#train').addEventListener('click',()=>run(getSettings(),true));
+$('#compare-counts').addEventListener('click',compareCounts);
 $('#experiment-results').addEventListener('click',event=>{
   const button=event.target.closest('[data-log]');
   if (!button) return;
   const entry=state.logs[Number(button.dataset.log)];
   state.cut=entry.cut;
   showSettings(entry);
-  run({keys:entry.keys,k:entry.k},false);
+  run({keys:entry.keys,k:entry.k,preparation:preparationOf(entry)},false);
   $('#explore').scrollIntoView({block:'start'});
 });
 $('#challenge-planet').addEventListener('change',event=>{
@@ -830,6 +1162,7 @@ $('#challenge-planet').addEventListener('change',event=>{
 $('#reveal-class').addEventListener('click',()=>{
   state.revealed=true;
   renderChallenge();
+  persist();
 });
 $('#planet-search').addEventListener('change',resolveSearch);
 $('#planet-search').addEventListener('keydown',event=>{ if (event.key==='Enter') resolveSearch(); });
@@ -861,7 +1194,7 @@ $('#download-data').addEventListener('click',()=>{
     rows(training,'훈련')+'\r\n'+rows(challenge,'적용')+'\r\n','text/csv');
 });
 $('#download-notes').addEventListener('click',()=>{
-  download('외계행성_탐구기록.txt',recordText(),'text/plain');
+  download('외계행성_탐구기록_'+lessons[level].label.replace(' ','')+'.txt',recordText(),'text/plain');
   $('#record-status').textContent='탐구 기록을 TXT로 저장했어요.';
 });
 $('#copy-notes').addEventListener('click',async ()=>{
